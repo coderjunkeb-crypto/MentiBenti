@@ -1,17 +1,8 @@
 # Mentoria Hub — Static Landing
 
-The v9 cinematic landing (`index.html`) plus the opportunities page (`opportunities/index.html`).
+The landing (`index.html`) plus the opportunities page (`opportunities/index.html`).
 
 Both are self-contained: fonts and GSAP load from public CDNs, no build step.
-
-## Deploy to Vercel
-
-1. Push this folder to a GitHub repo.
-2. Vercel → "New Project" → import the repo.
-3. Vercel auto-detects it as a **static site**. No framework preset needed.
-4. Deploy. The landing will be live at `<project>.vercel.app/`.
-
-That's it. No `npm install`, no build, no env vars.
 
 ## App link
 
