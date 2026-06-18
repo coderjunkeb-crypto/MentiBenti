@@ -1,0 +1,208 @@
+/* src/app/mini-app/globals.css */
+
+/* Brand tokens — forced dark monochrome. Telegram theme params are read at
+   runtime, but the brand palette always wins. */
+:root {
+  --bg: #0A0A0B;
+  --surface: #161618;
+  --fg: #EAEAEA;
+  --fg-mid: #8A8A8E;
+  --fg-dim: #4A4A4E;
+  --divider: #1A1A1D;
+  --accent: #FF6B35;
+  --glyph-off: #2A2A2E;
+  --glyph-mid: #6B6B6E;
+  --glyph-on: #FF6B35;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  /* Reserve room for the Telegram MainButton at the bottom. */
+  padding: 20px 20px 96px;
+  min-height: 100vh;
+}
+
+.mini-app {
+  display: block;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Header / typography */
+.mini-app-header {
+  padding: 8px 0 24px;
+  border-bottom: 1px solid var(--divider);
+  margin-bottom: 16px;
+}
+
+.mini-app-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Major Mono Display', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+  margin-bottom: 16px;
+}
+
+.mini-app-title {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+  color: var(--fg);
+}
+
+.mini-app-sub {
+  font-size: 12px;
+  color: var(--fg-mid);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Catalog list */
+.mini-app-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.mini-app-item {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.mini-app-item:first-child {
+  padding-top: 8px;
+}
+
+.mini-app-item-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.mini-app-item-eyebrow {
+  font-family: 'Major Mono Display', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+.mini-app-item-title {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+  color: var(--fg);
+}
+
+.mini-app-item-meta {
+  font-size: 12px;
+  color: var(--fg-mid);
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+}
+
+.mini-app-item-deadline {
+  font-family: 'Major Mono Display', ui-monospace, monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.mini-app-item-desc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--fg-mid);
+  margin-bottom: 10px;
+}
+
+.mini-app-item-link {
+  display: inline-block;
+  font-family: 'Major Mono Display', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg);
+  text-decoration: none;
+  border-bottom: 1px solid var(--divider);
+  padding-bottom: 2px;
+  transition: color 200ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.mini-app-item-link:hover,
+.mini-app-item-link:focus-visible {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  outline: none;
+}
+
+/* Footer */
+.mini-app-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 32px 0 8px;
+  color: var(--fg-dim);
+  font-family: 'Major Mono Display', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mini-app-footer-text {
+  margin-left: 8px;
+}
+
+/* Loading / error states */
+.mini-app-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+  color: var(--fg-dim);
+  font-family: 'Major Mono Display', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mini-app-meta {
+  font-size: 12px;
+  color: var(--fg-dim);
+  margin-top: 8px;
+}
+
+/* Outside Telegram, hide the MainButton reserved space. */
+:root:not(.in-telegram) body {
+  padding-bottom: 24px;
+}
